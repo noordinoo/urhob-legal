@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejoins-moi sur URHOB</title>
+<meta property="og:title" content="Rejoins-moi sur URHOB">
+<meta property="og:description" content="Une activité près de toi, maintenant.">
+<meta name="theme-color" content="#0A0A0A">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: #0A0A0A; color: #fff; text-align: center; padding: 32px 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .logo { font-size: 40px; font-weight: 900; letter-spacing: 6px; margin-bottom: 8px; }
+  .tag { color: #888; font-size: 15px; margin-bottom: 40px; }
+  .card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 28px 24px; max-width: 380px; width: 100%;
+  }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  p { color: rgba(255,255,255,0.6); line-height: 1.6; margin: 0 0 24px; font-size: 15px; }
+  .btn {
+    display: block; background: #FF5F00; color: #fff; text-decoration: none;
+    padding: 15px 24px; border-radius: 14px; font-weight: 700; font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .btn.secondary {
+    background: transparent; color: #FF5F00;
+    border: 1px solid rgba(255,95,0,0.4); font-weight: 600;
+  }
+  .hint { color: rgba(255,255,255,0.35); font-size: 13px; margin: 20px 0 0; }
+</style>
+</head>
+<body>
+
+<div class="logo">URHOB</div>
+<div class="tag">Vis tes hobbies, en vrai</div>
+
+<div class="card">
+  <h1>Quelqu'un t'invite à une activité</h1>
+  <p>Ouvre URHOB pour voir les détails et rejoindre le groupe.</p>
+
+  <a class="btn" id="open" href="#">Ouvrir dans URHOB</a>
+  <a class="btn secondary" id="install" href="https://apps.apple.com/app/urhob/id6769860525">
+    Je n'ai pas encore l'app
+  </a>
+
+  <p class="hint" id="hint"></p>
+</div>
+
+<script>
+  // L'identifiant de l'événement voyage en paramètre : ?id=<uuid>
+  var params  = new URLSearchParams(window.location.search);
+  var eventId = params.get('id');
+
+  var deepLink = eventId ? 'urhob://event/' + encodeURIComponent(eventId) : 'urhob://';
+  document.getElementById('open').setAttribute('href', deepLink);
+
+  if (!eventId) {
+    document.getElementById('hint').textContent =
+      "Ce lien ne désigne aucune activité précise — il ouvrira simplement l'app.";
+  }
+
+  // Tentative d'ouverture automatique. Si l'app n'est pas installée, il ne se
+  // passe rien de visible et la page reste affichée avec ses deux boutons —
+  // c'est le comportement voulu, on ne redirige jamais de force vers le store.
+  var tried = false;
+  function tryOpen() {
+    if (tried) return;
+    tried = true;
+    window.location.href = deepLink;
+  }
+  // Les navigateurs bloquent une redirection automatique sans geste de
+  // l'utilisateur : on tente une fois, sans insister.
+  setTimeout(tryOpen, 400);
+</script>
+
+</body>
+</html>
